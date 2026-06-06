@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STERIO SYSTEM - ACCESS PANEL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+
+    <div class="cyber-grid"></div>
+
+    <div class="auth-container">
+        <div class="auth-box">
+            <div class="terminal-header">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+                <span class="terminal-title">SYS_AUTH_PANEL // STERIO</span>
+            </div>
+
+            <div class="auth-content">
+                <div class="logo-area">
+                    <h1>STERIO <span>SYSTEM</span></h1>
+                    <p class="system-status">الحالة: <span class="blink">في انتظار تسجيل الدخول...</span></p>
+                </div>
+                
+                <div class="input-group">
+                    <label for="email">CORE_EMAIL_ADDRESS</label>
+                    <input id="email" type="email" placeholder="root@sterio.com" autocomplete="off">
+                </div>
+
+                <div class="input-group">
+                    <label for="pass">ACCESS_PASSWORD</label>
+                    <input id="pass" type="password" placeholder="••••••••">
+                </div>
+                
+                <div class="auth-actions">
+                    <button id="btnLogin" class="cyber-btn btn-primary">
+                        <span class="btn-text">SIGN_IN</span>
+                    </button>
+                    <button id="btnRegister" class="cyber-btn btn-secondary">
+                        <span class="btn-text">CREATE_ACCOUNT</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { login, register } from "./firebase.js";
+
+        // دالة مساعدة لترجمة وعرض أخطاء سيرفر Firebase بشكل احترافي ومفهوم
+        function handleAuthError(error, context) {
+            console.error(error);
+            let userMessage = "حدث خطأ غير متوقع في النظام السيبراني.";
+            
+            if (error.code === "auth/invalid-email") {
+                userMessage = "صيغة البريد الإلكتروني غير صالحة.";
+            } else if (error.code === "auth/weak-password") {
+                userMessage = "كلمة المرور ضعيفة جداً! يجب أن تتكون من 6 خانات على الأقل.";
+            } else if (error.code === "auth/email-already-in-use") {
+                userMessage = "هذا البريد الإلكتروني مسجل بالفعل في النظام.";
+            } else if (error.code === "auth/invalid-credential") {
+                userMessage = "خطأ في البريد الإلكتروني أو كلمة المرور، يرجى التحقق.";
+            } else if (error.code === "auth/too-many-requests") {
+                userMessage = "تم حظر المحاولات مؤقتاً لكثرة الطلبات الفاشلة. انتظر قليلاً.";
+            }
+            
+            alert(`[نظام STERIO] ${context} فاشل:\n${userMessage}`);
+        }
+
+        // معالجة زر إنشاء الحساب الجديد
+        document.getElementById("btnRegister").addEventListener("click", () => {
+            const email = document.getElementById("email").value.trim();
+            const pass = document.getElementById("pass").value;
+
+            if(!email || !pass) {
+                alert("[نظام STERIO] تنبيه:\nالرجاء ملء حقول البريد وكلمة السر أولاً للولوج!");
+                return;
+            }
+            
+            register(email, pass)
+                .then(() => {
+                    alert("[نظام STERIO] تم إنشاء حسابك المشفر بنجاح في السيرفر الرئيسي! اضغط الآن على SIGN_IN للدخول.");
+                })
+                .catch(e => handleAuthError(e, "إنشاء الحساب"));
+        });
+
+        // معالجة زر تسجيل الدخول الحقيقي
+        document.getElementById("btnLogin").addEventListener("click", () => {
+            const email = document.getElementById("email").value.trim();
+            const pass = document.getElementById("pass").value;
+            
+            if(!email || !pass) {
+                alert("[نظام STERIO] تنبيه:\nالرجاء إدخال بيانات الاعتماد للاتصال بالخادم.");
+                return;
+            }
+
+            login(email, pass)
+                .then(() => {
+                    window.location.href = "index.html";
+                })
+                .catch(e => handleAuthError(e, "اتصال الهوية"));
+        });
+    </script>
+</body>
+</html>

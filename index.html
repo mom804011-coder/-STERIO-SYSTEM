@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STERIO SYSTEM - DASHBOARD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loader">
+    <div class="spinner"></div>
+</div>
+
+<div class="cyber-grid"></div>
+
+<div class="sidebar">
+    <div class="logo">
+        <h2>STERIO <span>SYS</span></h2>
+        <span>VORTAN TEAM</span>
+    </div>
+    <nav>
+        <a class="active" href="index.html"><i class="fa-solid fa-chart-simple"></i> لوحة التحكم</a>
+        <a href="chat.html"><i class="fa-solid fa-comments"></i>PEAKY BLINDERS TEAM</a>
+        <a href="ai.html"><i class="fa-solid fa-robot"></i> المساعد الذكي</a>
+        <a href="profile.html"><i class="fa-solid fa-user"></i> الملف الشخصي</a>
+        <a href="store.html"><i class="fa-solid fa-bag-shopping"></i> المتجر الرقمي</a>
+        <a href="setting.html"><i class="fa-solid fa-gear"></i> الإعدادات</a>
+        <a href="admin.html"><i class="fa-solid fa-shield-halved"></i> الإدارة العامة</a>
+    </nav>
+</div>
+
+<div class="main">
+    <header>
+        <div class="header-title-block">
+            <h1 class="title">Welcome Back</h1>
+            <p class="subtitle">STERIO Control Dashboard // VORTAN TEAM</p>
+        </div>
+        <div class="header-actions">
+            <button class="theme-btn" id="btnLogout" title="تسجيل الخروج">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+            <div class="user-box">
+                <i class="fas fa-user-circle"></i>
+                <span id="username">CONNECTING...</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="cards">
+        <div class="card card-neon-green">
+            <h3>AI SYSTEM</h3>
+            <p class="online">ONLINE</p>
+        </div>
+        <div class="card card-neon-cyan">
+            <h3>LIVE USERS</h3>
+            <p id="users">1</p>
+        </div>
+        <div class="card card-neon-green">
+            <h3>SERVER STATUS</h3>
+            <p class="online">ACTIVE</p>
+        </div>
+        <div class="card card-neon-red">
+            <h3>XP LEVEL (ROOT)</h3>
+            <div class="xp-bar"><div class="xp-fill" style="width: 85%;"></div></div>
+        </div>
+    </section>
+
+    <section class="terminal">
+        <div class="terminal-header" style="background:transparent; padding:0 0 10px 0; margin-bottom:10px;">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="terminal-title" style="margin-right:0; margin-left:auto;">CONSOLE_MONITOR</span>
+        </div>
+        <div class="terminal-logs">
+            <div>> [INFO] SYSTEM BOOTED SUCCESSFULLY AT 2026.</div>
+            <div>> [SECURITY] ANTIVIRUS AND FIREWALL: <span class="online">LOADED</span></div>
+            <div>> [TEAM] VORTAN GROUP CHANNELS: <span class="online">SECURED</span></div>
+            <div>> [ACCESS] ENCRYPTED CONNECTION GRANTED TO ROOT_USER.</div>
+        </div>
+    </section>
+
+    <footer><p>© 2026 STERIO SYSTEM | ALL RIGHTS RESERVED.</p></footer>
+</div>
+
+<canvas id="bg"></canvas>
+
+<script src="app.js"></script>
+<script type="module">
+    import { protectPage, logout } from "./firebase.js";
+    
+    // جدار حماية وحقن البيانات الحقيقي
+    protectPage((user) => {
+        document.getElementById("username").innerText = user.email;
+        
+        // إخفاء اللودر عند تحميل البيانات بنجاح
+        const loader = document.getElementById("loader");
+        if(loader) loader.style.display = "none";
+    });
+
+    // تفعيل زر تسجيل الخروج
+    document.getElementById("btnLogout").addEventListener("click", () => {
+        if(confirm("هل تريد قطع الاتصال بالخادم وجلسة العمل الحالية؟")) {
+            logout().then(() => {
+                window.location.href = "login.html";
+            });
+        }
+    });
+</script>
+</body>
+</html>

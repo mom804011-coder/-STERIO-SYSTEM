@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PEAKY BLINDERS - THE SHELBY SYNDICATE HUB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Cairo:wght@400;700&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 🥃 التنسيقات الكلاسيكية الفخمة لمقر العمليات */
+        body {
+            background: #050608;
+            font-family: 'Cairo', sans-serif;
+            color: #d1d5db;
+        }
+        .hub-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+        .peaky-banner {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), url('https://i.imgur.com/⚠️_placeholder_or_css_fallback.jpg'); /* خلفية معتمة */
+            background-size: cover;
+            border: 2px solid #8c6239;
+            border-radius: 6px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(140, 98, 57, 0.1);
+        }
+        .peaky-banner h1 {
+            font-family: 'Playfair Display', serif;
+            color: #d9b48f;
+            font-size: 32px;
+            margin: 0 0 10px 0;
+            letter-spacing: 2px;
+        }
+        .peaky-banner p {
+            font-size: 14px;
+            color: #9ca3af;
+            margin: 0;
+        }
+
+        /* تقسيم اللوحة إلى قسمين: ميزات العصابة + الشات */
+        .hub-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 25px;
+        }
+        @media (max-width: 900px) {
+            .hub-grid { grid-template-columns: 1fr; }
+        }
+
+        /* كروت الميزات التفاعلية */
+        .syndicate-card {
+            background: #0d0e12;
+            border: 2px solid #4a3728;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        .card-header-peaky {
+            border-bottom: 1px solid #8c6239;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card-header-peaky h3 {
+            margin: 0;
+            color: #d9b48f;
+            font-size: 16px;
+        }
+        .card-header-peaky i { color: #8c6239; font-size: 18px; }
+
+        /* 📋 ميزة المهام والعمليات */
+        .mission-item {
+            background: #14161d;
+            border: 1px solid #272a34;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .mission-info { display: flex; flex-direction: column; gap: 4px; }
+        .mission-title { font-weight: bold; font-size: 14px; color: #fff; }
+        .mission-desc { font-size: 12px; color: #9ca3af; }
+        .mission-status {
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        .status-pending { background: #7c2d12; color: #ffedd5; border: 1px solid #ea580c; }
+        
+        /* 💰 ميزة الخزنة المالية */
+        .vault-display {
+            background: #14161d;
+            padding: 15px;
+            border-radius: 4px;
+            text-align: center;
+            border: 1px dashed #8c6239;
+        }
+        .vault-amount {
+            font-family: 'Fira Code', monospace;
+            font-size: 24px;
+            color: #22c55e;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        /* 📜 قوانين العائلة */
+        .code-list {
+            padding-right: 20px;
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.8;
+            color: #9ca3af;
+        }
+        .code-list li { margin-bottom: 8px; }
+        .code-list strong { color: #d9b48f; }
+
+        /* 💬 تصميم منطقة الشات المدمجة */
+        .peaky-chat-wrapper {
+            background: #0d0e12;
+            border: 2px solid #8c6239;
+            box-shadow: 0 0 25px rgba(140, 98, 57, 0.15);
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            height: 640px;
+        }
+        .peaky-chat-header {
+            background: #14161d;
+            border-bottom: 2px solid #8c6239;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .peaky-chat-box {
+            background: #090a0d;
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .msg-bubble {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 4px;
+            line-height: 1.5;
+        }
+        .msg-me .msg-bubble {
+            background: #1c1f26;
+            border-right: 3px solid #8c6239;
+            color: #f3f4f6;
+            margin-right: auto;
+        }
+        .msg-other .msg-bubble {
+            background: #111318;
+            border-right: 3px solid #4b5563;
+            color: #d1d5db;
+            margin-left: auto;
+        }
+        .msg-username-area {
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .badge-peaky {
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        .badge-boss { background: #7f1d1d; color: #fca5a5; border: 1px solid #ef4444; }
+        .badge-blinder { background: #1e293b; color: #cbd5e1; border: 1px solid #64748b; }
+        
+        .peaky-input-area {
+            display: flex;
+            background: #14161d;
+            border-top: 1px solid #8c6239;
+            padding: 12px;
+            gap: 10px;
+        }
+        .peaky-input-area input {
+            flex: 1;
+            background: #090a0d;
+            border: 1px solid #4a3728;
+            color: #fff;
+            padding: 12px;
+            font-size: 14px;
+            border-radius: 4px;
+            outline: none;
+        }
+        .peaky-btn-send {
+            background: #8c6239;
+            color: #000;
+            border: none;
+            padding: 0 25px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .peaky-btn-send:hover { background: #d9b48f; }
+        
+        .back-link-box { text-align: center; margin-top: 20px; }
+        .back-link { color: #8c6239; text-decoration: none; font-size: 14px; }
+        .back-link:hover { color: #fff; text-decoration: underline; }
+
+        /* 🔘 أزرار الدول المضافة */
+        .country-btn {
+            background: #14161d;
+            border: 1px solid #4a3728;
+            color: #d1d5db;
+            padding: 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        .country-btn:hover {
+            background: #8c6239;
+            color: #000;
+            box-shadow: 0 0 10px rgba(140, 98, 57, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+<div class="hub-container">
+    
+    <!-- 🛑 واجهة التحقق وتقديم الطلب الذكية في حال لم يكن المستخدم من الأعضاء -->
+    <div id="requestWizard" class="syndicate-card" style="display: none; max-width: 500px; margin: 60px auto; border-color: #8c6239; text-align: center; padding: 30px;">
+        <!-- الخطوة الأولى: اختيار الدولة -->
+        <div id="stepCountry">
+            <h3 style="color: #d9b48f; margin-bottom: 20px;"><i class="fa-solid fa-earth-amber"></i> اختر دولتك للانضمام إلى البيكي بلايندرز</h3>
+            <div id="countriesContainer" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;"></div>
+        </div>
+
+        <!-- الخطوة الثانية: كتابة رقم الهاتف -->
+        <div id="stepPhone" style="display: none;">
+            <h3 style="color: #d9b48f; margin-bottom: 10px;"><i class="fa-solid fa-phone"></i> أدخل رقم هاتفك للتحقق</h3>
+            <p style="font-size: 12px; color: #9ca3af; margin-bottom: 20px;">الرجاء إدخال رقم الهاتف (من غير الصفر في البداية)</p>
+            <input type="text" id="phoneInput" placeholder="مثال: 771234567" autocomplete="off" style="width: 100%; background: #090a0d; border: 1px solid #4a3728; color: #fff; padding: 12px; font-size: 16px; border-radius: 4px; outline: none; text-align: center; margin-bottom: 20px; font-family: monospace;">
+            <button id="btnSubmitPhone" class="peaky-btn-send" style="width: 100%; padding: 12px 0;">التالي ➡️</button>
+        </div>
+
+        <!-- الخطوة الثالثة: إشعار نجاح الإرسال والانتظار -->
+        <div id="stepSuccess" style="display: none;">
+            <i class="fa-solid fa-paper-plane" style="font-size: 40px; color: #d9b48f; margin-bottom: 15px;"></i>
+            <h3 style="color: #fff; margin-bottom: 10px;">تم ارسال طلب سيتم الرد في اقرب وقت</h3>
+            <p style="font-size: 13px; color: #9ca3af;">تجري الآن مراجعة بياناتك من قِبل الإدارة العليا لمقر شيلبي السري.</p>
+        </div>
+    </div>
+
+    <!-- واجهة المقر الرئيسية (يتم إخفاؤها تلقائياً إذا لم يكن عضواً) -->
+    <div id="peakyMainContent" style="display: none;">
+        <div class="peaky-banner">
+            <h1>SHELBY COMPANY LTD.</h1>
+            <p>المقر السري لإدارة العمليات والاتصالات التكتيكية لعائلة شيلبي // بـأمر من البيكي بلايندرز</p>
+        </div>
+
+        <div class="hub-grid">
+            <div class="features-column">
+                <div class="syndicate-card">
+                    <div class="card-header-peaky">
+                        <i class="fa-solid fa-gun"></i>
+                        <h3>العمليات والمهام التكتيكية الحالية</h3>
+                    </div>
+                    <div id="missionsList">
+                        <div class="mission-item">
+                            <div class="mission-info">
+                                <span class="mission-title">تأمين حانة الـ Garrison</span>
+                                <span class="mission-desc">مراقبة المداخل ومنع تسلل أفراد عصابات برمنغهام الأخرى.</span>
+                            </div>
+                            <span class="mission-status status-pending">قيد التنفيذ</span>
+                        </div>
+                        <div class="mission-item">
+                            <div class="mission-info">
+                                <span class="mission-title">شحنة التبغ والنبيذ الجديدة</span>
+                                <span class="mission-desc">تأمين تفريغ الصناديق في المخزن رقم 4 تحت إشراف آرثر.</span>
+                            </div>
+                            <span class="mission-status status-pending">قيد الانتظار</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="syndicate-card">
+                    <div class="card-header-peaky">
+                        <i class="fa-solid fa-vault"></i>
+                        <h3>صندوق عائلة شيلby الاستئماني (The Vault)</h3>
+                    </div>
+                    <div class="vault-display">
+                        <div class="vault-amount">£ 457,280</div>
+                        <span style="font-size: 11px; color:#64748b;">إجمالي أرباح العمليات الميدانية الموثقة</span>
+                    </div>
+                </div>
+
+                <div class="syndicate-card">
+                    <div class="card-header-peaky">
+                        <i class="fa-solid fa-scroll"></i>
+                        <h3>دستور العائلة الصارم (The Shelby Code)</h3>
+                    </div>
+                    <ul class="code-list">
+                        <li><strong>البند الأول:</strong> الولاء المطلق للعائلة؛ وخيانة الأسرار تعني الطرد الفوري والنهائي.</li>
+                        <li><strong>البند الثاني:</strong> تُنفذ قرارات المسؤول (The Boss) دون أي نقاش أو تراجع.</li>
+                        <li><strong>البند الثالث:</strong> الالتزام بالاسم المستعار والهوية الموحدة داخل غرف العمليات.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="chat-column">
+                <div class="peaky-chat-wrapper">
+                    <div class="peaky-chat-header">
+                        <span class="badge-peaky badge-boss" style="font-family:'Playfair Display'; font-size:12px;">🔴 THE GARRISON ROOM // LIVE ATTACHMENT</span>
+                    </div>
+                    <div class="peaky-chat-box" id="chatBox"></div>
+                    <div class="peaky-input-area">
+                        <input id="msg" type="text" placeholder="اكتب رسالة مشفرة إلى العائلة..." autocomplete="off">
+                        <button id="btnSend" class="peaky-btn-send">SEND</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="back-link-box">
+        <a href="index.html" class="back-link"><i class="fa fa-arrow-right"></i> العودة للوحة التحكم الرئيسية</a>
+    </div>
+</div>
+
+<script type="module">
+    import { listenMessages, sendMessage, protectPage } from "./firebase.js";
+
+    // مصفوفة الدول المدعومة ومفاتيح الاتصال الدولية
+    const COUNTRIES = {
+        "🇪🇬 مصر": "20",
+        "🇮🇶 العراق": "964",
+        "🇸🇦 السعودية": "966",
+        "🇸🇩 السودان": "249",
+        "🇸🇾 سوريا": "963",
+        "🇩🇿 الجزائر": "213",
+        "🇲🇦 المغرب": "212",
+        "🇯🇴 الأردن": "962"
+    };
+
+    let currentUserEmail = null;
+    let myCurrentDisplayName = "عضو مجهول";
+    let selectedCountryName = "";
+    let selectedCountryCode = "";
+
+    protectPage((user) => {
+        if (!user) return;
+        currentUserEmail = user.email;
+
+        const myNameKey = `sterio_name_${user.uid}`;
+        const savedMyName = localStorage.getItem(myNameKey);
+        myCurrentDisplayName = savedMyName || user.email;
+
+        // 🛡️ التحقق من رتبة المستخدم الحالية في قاعدة بيانات النظام
+        let systemUsers = JSON.parse(localStorage.getItem("sterio_system_users")) || [];
+        let foundUser = systemUsers.find(u => u.email === user.email);
+        let isApprovedMember = foundUser && (foundUser.role === "member" || foundUser.role === "supervisor");
+
+        if (!isApprovedMember) {
+            // مستخدم ليس عضواً -> إخفاء المقر الرئيسي وإظهار معالج التسجيل
+            document.getElementById("peakyMainContent").style.display = "none";
+            document.getElementById("requestWizard").style.display = "block";
+            
+            // تحقق إذا كان قد أرسل طلباً بالفعل من قبل وهو تحت المراجعة
+            let peakyRequests = JSON.parse(localStorage.getItem("peaky_requests")) || [];
+            let hasPendingReq = peakyRequests.some(r => r.email === user.email);
+            
+            if (hasPendingReq) {
+                switchStep("stepSuccess");
+            } else {
+                initCountrySelection();
+            }
+        } else {
+            // مستخدم معتمد -> إظهار المقر فوراً وتشغيل غرف الشات والعمليات
+            document.getElementById("requestWizard").style.display = "none";
+            document.getElementById("peakyMainContent").style.display = "block";
+            initChatSystem();
+        }
+    });
+
+    // بناء قائمة الدول ديناميكياً
+    function initCountrySelection() {
+        const container = document.getElementById("countriesContainer");
+        container.innerHTML = "";
+        Object.keys(COUNTRIES).forEach(country => {
+            const btn = document.createElement("button");
+            btn.className = "country-btn";
+            btn.innerText = country;
+            btn.addEventListener("click", () => {
+                selectedCountryName = country;
+                selectedCountryCode = COUNTRIES[country];
+                switchStep("stepPhone");
+            });
+            container.appendChild(btn);
+        });
+    }
+
+    // معالجة الضغط على زر "التالي" بعد إدخال الهاتف
+    document.getElementById("btnSubmitPhone").addEventListener("click", () => {
+        let phoneVal = document.getElementById("phoneInput").value.trim();
+        
+        if (!phoneVal || isNaN(phoneVal)) {
+            alert("⚠️ الرجاء إدخال رقم هاتف صحيح يحتوي على أرقام فقط!");
+            return;
+        }
+        
+        // إزالة الصفر في أول الرقم تلقائياً إن وُجد
+        if (phoneVal.startsWith("0")) {
+            phoneVal = phoneVal.substring(1);
+        }
+
+        // حفظ وحقن الطلب داخل قاعدة البيانات المؤقتة المشتركة مع الأدمن
+        let peakyRequests = JSON.parse(localStorage.getItem("peaky_requests")) || [];
+        
+        // منع التكرار
+        if (!peakyRequests.some(r => r.email === currentUserEmail)) {
+            peakyRequests.push({
+                email: currentUserEmail,
+                country: selectedCountryName,
+                code: selectedCountryCode,
+                phone: phoneVal,
+                timestamp: new Date().toLocaleString()
+            });
+            localStorage.setItem("peaky_requests", JSON.stringify(peakyRequests));
+        }
+
+        switchStep("stepSuccess");
+    });
+
+    function switchStep(stepId) {
+        document.getElementById("stepCountry").style.display = "none";
+        document.getElementById("stepPhone").style.display = "none";
+        document.getElementById("stepSuccess").style.display = "none";
+        document.getElementById(stepId).style.display = "block";
+    }
+
+    // تشغيل الشات الأساسي للأعضاء المعتمدين فقط
+    function initChatSystem() {
+        listenMessages((messages) => {
+            const box = document.getElementById("chatBox");
+            box.innerHTML = "";
+
+            messages.forEach(m => {
+                const div = document.createElement("div");
+                div.classList.add("msg-line");
+                
+                const isMe = m.username === currentUserEmail;
+                div.classList.add(isMe ? "msg-me" : "msg-other");
+
+                let badgeHTML = "";
+                let nameStyle = "";
+                let displayedName = m.senderDisplayName || m.username;
+
+                if (m.username && m.username.toLowerCase().includes("sterio")) {
+                    badgeHTML = `<span class="badge-peaky badge-boss"><i class="fa-solid fa-crown"></i> The Boss</span>`;
+                    nameStyle = `style="color: #ef4444;"`;
+                } else {
+                    badgeHTML = `<span class="badge-peaky badge-blinder"><i class="fa-solid fa-user-ninja"></i> Blinder</span>`;
+                    nameStyle = `style="color: #d9b48f;"`;
+                }
+
+                div.innerHTML = `
+                    <div class="msg-bubble">
+                        <div class="msg-username-area" ${nameStyle}>
+                            ${badgeHTML} <span>${displayedName}</span>
+                        </div>
+                        <div class="msg-text-content">${m.text}</div>
+                    </div>
+                `;
+                box.appendChild(div);
+            });
+            box.scrollTop = box.scrollHeight;
+        });
+    }
+
+    async function handleSend() {
+        const input = document.getElementById("msg");
+        const text = input.value;
+        if (!text.trim()) return;
+
+        await sendMessage(currentUserEmail, text, myCurrentDisplayName);
+        input.value = "";
+        input.focus();
+    }
+
+    document.getElementById("btnSend").addEventListener("click", handleSend);
+    document.getElementById("msg").addEventListener("keypress", (e) => {
+        if (e.key === "Enter") handleSend();
+    });
+</script>
+</body>
+</html>

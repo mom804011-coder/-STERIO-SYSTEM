@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STERIO SYSTEM - AI ASSISTANT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loader">
+    <div class="spinner"></div>
+</div>
+
+<div class="cyber-grid"></div>
+
+<div class="sidebar">
+    <div class="logo">
+        <h2>STERIO <span>SYS</span></h2>
+        <span>VORTAN TEAM</span>
+    </div>
+    <nav>
+        <a href="index.html"><i class="fa-solid fa-chart-simple"></i> لوحة التحكم</a>
+        <a href="chat.html"><i class="fa-solid fa-comments"></i>PEAKY BLINDERS TEAM</a>
+        <a class="active" href="ai.html"><i class="fa-solid fa-robot"></i> المساعد الذكي</a>
+        <a href="profile.html"><i class="fa-solid fa-user"></i> الملف الشخصي</a>
+        <a href="store.html"><i class="fa-solid fa-bag-shopping"></i> المتجر الرقمي</a>
+        <a href="setting.html"><i class="fa-solid fa-gear"></i> الإعدادات</a>
+        <a href="admin.html"><i class="fa-solid fa-shield-halved"></i> الإدارة العامة</a>
+    </nav>
+</div>
+
+<div class="main">
+    <header>
+        <div class="header-title-block">
+            <h1 class="title">AI CYBER ASSISTANT</h1>
+            <p class="subtitle">وحدة معالجة البيانات والذكاء الاصطناعي للنظام</p>
+        </div>
+        <div class="header-actions">
+            <button class="theme-btn" id="btnLogout" title="تسجيل الخروج">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+            <div class="user-box">
+                <i class="fas fa-user-circle"></i>
+                <span id="username">CONNECTING...</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="terminal ai-terminal-chat" id="chatBox">
+        <div class="terminal-header" style="background:transparent; padding:0 0 10px 0; margin-bottom:15px; border-bottom:1px solid rgba(0,255,136,0.1);">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="terminal-title" style="margin-right:0; margin-left:auto;">CORE_AI_SHELL</span>
+        </div>
+        <div class="ai-logs-wrapper">
+            <p class="ai-msg">🤖 <b>[STERIO_AI]</b>: تم تفعيل وحدة المساعد الذكي بنجاح. أهلاً بك في نظام معالجة الأوامر، كيف يمكنني خدمتك اليوم؟</p>
+        </div>
+    </div>
+
+    <div class="card ai-input-card">
+        <div class="ai-input-wrapper">
+            <input type="text" id="aiInput" placeholder="اكتب استفسارك البرمجي أو أمر التحكم هنا..." autocomplete="off">
+            <button id="btnAiSend"><i class="fa-solid fa-paper-plane"></i> تشغيل الأمر</button>
+        </div>
+    </div>
+
+    <div class="cards">
+        <div class="card card-neon-green">
+            <h3>AI ENGINE</h3>
+            <p class="online">ONLINE // V2.5</p>
+        </div>
+        <div class="card card-neon-cyan">
+            <h3>LIVE SYNC</h3>
+            <p class="online" id="syncStatus">SECURED</p>
+        </div>
+        <div class="card card-neon-red">
+            <h3>ENCRYPTION</h3>
+            <p class="online" style="color:var(--accent-red)">AES_256</p>
+        </div>
+    </div>
+</div>
+
+<canvas id="bg"></canvas>
+
+<script src="app.js"></script>
+<script type="module">
+    import { protectPage, logout } from "./firebase.js";
+    
+    let userEmail = "";
+
+    // جدار الحماية
+    protectPage((user) => {
+        userEmail = user.email;
+        document.getElementById("username").innerText = user.email;
+        
+        const loader = document.getElementById("loader");
+        if(loader) loader.style.display = "none";
+    });
+
+    // دالة إرسال ومعالجة الرسائل
+    function sendMessage(){
+        const input = document.getElementById('aiInput');
+        const chat = document.querySelector('.ai-logs-wrapper');
+        const chatBox = document.getElementById('chatBox');
+        
+        if(input.value.trim() !== ""){
+            const userVal = input.value;
+            
+            // إضافة رسالة المستخدم
+            const userP = document.createElement('p');
+            userP.className = "user-msg";
+            userP.innerHTML = `👤 <b>[YOU]</b>: ${userVal}`;
+            chat.appendChild(userP);
+            
+            // تنظيف الحقل فوراً
+            input.value = "";
+            chatBox.scrollTop = chatBox.scrollHeight;
+            
+            // محاكاة استجابة الذكاء الاصطناعي البرمجية الاحترافية
+            setTimeout(() => {
+                const aiP = document.createElement('p');
+                aiP.className = "ai-msg";
+                aiP.style.color = "var(--accent)";
+                aiP.innerHTML = `🤖 <b>[STERIO_AI]</b>: جاري معالجة الأمر <span style="color:#ffaa00;">"${userVal}"</span> وتحليل البيانات الاستراتيجية... [استجابة افتراضية حية]`;
+                chat.appendChild(aiP);
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }, 600);
+        }
+    }
+
+    document.getElementById("btnAiSend").addEventListener("click", sendMessage);
+    document.getElementById("aiInput").addEventListener("keypress", (e) => {
+        if(e.key === "Enter") sendMessage();
+    });
+
+    // تفعيل زر تسجيل الخروج
+    document.getElementById("btnLogout").addEventListener("click", () => {
+        if(confirm("هل تريد تسجيل الخروج؟")) {
+            logout().then(() => { window.location.href = "login.html"; });
+        }
+    });
+</script>
+</body>
+</html>

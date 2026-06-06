@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STERIO SYSTEM - ADVANCED SETTINGS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loader">
+    <div class="spinner"></div>
+</div>
+
+<div class="cyber-grid"></div>
+
+<div class="sidebar">
+    <div class="logo">
+        <h2>STERIO <span>SYS</span></h2>
+        <span>VORTAN TEAM</span>
+    </div>
+    <nav>
+        <a href="index.html"><i class="fa-solid fa-chart-simple"></i> لوحة التحكم</a>
+        <a href="chat.html"><i class="fa-solid fa-comments"></i>PEAKY BLINDERS TEAM</a>
+        <a href="ai.html"><i class="fa-solid fa-robot"></i> المساعد الذكي</a>
+        <a href="profile.html"><i class="fa-solid fa-user"></i> الملف الشخصي</a>
+        <a href="store.html"><i class="fa-solid fa-bag-shopping"></i> المتجر الرقمي</a>
+        <a class="active" href="setting.html"><i class="fa-solid fa-gear"></i> الإعدادات</a>
+        <a href="admin.html"><i class="fa-solid fa-shield-halved"></i> الإدارة العامة</a>
+    </nav>
+</div>
+
+<div class="main">
+    <header>
+        <div class="header-title-block">
+            <h1 class="title">ADVANCED SETTINGS</h1>
+            <p class="subtitle">تخصيص معايير النظام والمظهر الخارجي وجدران الحماية</p>
+        </div>
+        <div class="header-actions">
+            <button class="theme-btn" id="btnLogout" title="تسجيل الخروج">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+            <div class="user-box">
+                <i class="fas fa-user-circle"></i>
+                <span id="username">CONNECTING...</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="cards settings-grid">
+        <div class="card setting-card">
+            <div class="setting-icon"><i class="fa-solid fa-moon"></i></div>
+            <h2>ثيم واجهة التحكم</h2>
+            <div class="setting-status">
+                <div class="setting-dot"></div>
+                مفعّل ونشط
+            </div>
+            <p>التحكم في المظهر البصري العام للواجهة الرسومية وتفعيل التأثيرات السيبرانية ووميض محطات Unix.</p>
+            <button class="setting-btn">تبديل الوضع الداكن</button>
+        </div>
+
+        <div class="card setting-card">
+            <div class="setting-icon" style="color: #ffaa00;"><i class="fa-solid fa-bell"></i></div>
+            <h2>نظام التنبيهات الحية</h2>
+            <div class="setting-status" style="color: #ffaa00;">
+                <div class="setting-dot" style="background: #ffaa00; box-shadow: 0 0 15px #ffaa00;"></div>
+                متصل بالسيرفر
+            </div>
+            <p>استقبال التنبيهات المباشرة، التحذيرات الأمنية، تحديثات النظام، وإشعارات الأنشطة الجارية فوراً.</p>
+            <button class="setting-btn" style="background: rgba(255,170,0,0.1); border-color: #ffaa00; color: #ffaa00;">تعديل تفضيلات التنبيه</button>
+        </div>
+
+        <div class="card setting-card">
+            <div class="setting-icon" style="color: #ff3344;"><i class="fa-solid fa-shield-halved"></i></div>
+            <h2>جدار الحماية الفيدرالي</h2>
+            <div class="setting-status" style="color: #ff3344;">
+                <div class="setting-dot" style="background: #ff3344; box-shadow: 0 0 15px #ff3344;"></div>
+                تأمين شامل للبيانات
+            </div>
+            <p>تفعيل جدار الحماية المتقدم وقفل صلاحيات الحساب الشخصي لمنع الوصول غير المصرح به لقواعد البيانات.</p>
+            <button class="setting-btn" style="background: rgba(255,51,68,0.1); border-color: #ff3344; color: #ff3344;">تحديث بروتوكول الأمن</button>
+        </div>
+    </div>
+
+    <footer><p>© 2026 STERIO SYSTEM | ALL RIGHTS RESERVED.</p></footer>
+</div>
+
+<canvas id="bg"></canvas>
+<script src="app.js"></script>
+<script type="module">
+    import { protectPage, logout } from "./firebase.js";
+    protectPage((user) => {
+        document.getElementById("username").innerText = user.email;
+        const loader = document.getElementById("loader");
+        if(loader) loader.style.display = "none";
+    });
+
+    document.getElementById("btnLogout").addEventListener("click", () => {
+        if(confirm("هل تريد تسجيل الخروج؟")) {
+            logout().then(() => { window.location.href = "login.html"; });
+        }
+    });
+</script>
+</body>
+</html>
